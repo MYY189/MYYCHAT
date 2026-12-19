@@ -1,0 +1,3 @@
+/api/*    https://myy475855.pythonanywhere.com/api/:splat    200!
+/media/*  https://myy475855.pythonanywhere.com/media/:splat  200!
+/*        /index.html                                         200
