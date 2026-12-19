@@ -1,0 +1,35 @@
+const { chromium } = require('playwright');
+const fs = require('fs'); const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const lastCaptcha = () => { const l = fs.readFileSync('/tmp/chatsphere-live/captcha.log','utf8').trim().split('\n'); return JSON.parse(l[l.length-1]).answer; };
+const lastOtp = (e) => { const m = [...fs.readFileSync('/tmp/chatsphere-live/daphne.log','utf8').matchAll(new RegExp('DEV OTP for ' + e.replace('.','\\.') + ': (\\d{6})','g'))]; return m.length ? m[m.length-1][1] : null; };
+(async () => {
+  const b = await chromium.launch(); const page = await (await b.newContext({ viewport: { width: 1100, height: 800 } })).newPage();
+  page.on('pageerror', (e) => console.log('PAGEERROR', String(e)));
+  const email = 'look@example.com';
+  await page.goto('http://127.0.0.1:5173/login');
+  await page.getByLabel('Email address').fill(email);
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByLabel('Type the characters above').waitFor(); await sleep(500);
+  await page.getByLabel('Type the characters above').fill(lastCaptcha());
+  await page.getByRole('button', { name: 'Send code' }).click();
+  await page.getByLabel('6-digit code').waitFor(); await sleep(500);
+  await page.getByLabel('6-digit code').fill(lastOtp(email));
+  await page.getByRole('button', { name: /Verify and continue/ }).click();
+  await page.waitForURL(/\/chats/, { timeout: 15000 });
+  await page.getByRole('button', { name: 'Continue', exact: true }).click({ timeout: 3000 }).catch(() => {}); // V3.17 name step
+  await page.getByRole('button', { name: 'Continue', exact: true }).click({ timeout: 2500 }).catch(() => {}); await page.getByRole('button', { name: 'Skip for now' }).click({ timeout: 4000 }).catch(() => {});
+  await page.getByRole('link', { name: /Settings/ }).click(); await sleep(1200);
+  const sec = page.locator('section[aria-labelledby="s-app"]');
+  await sec.scrollIntoViewIfNeeded();
+  await sec.screenshot({ path: '/tmp/chatsphere-live/shots/app-light.png' });
+  await page.getByRole('radio', { name: /Ocean/ }).click(); await sleep(400);
+  await sec.screenshot({ path: '/tmp/chatsphere-live/shots/app-ocean.png' });
+  console.log('palette attr:', await page.evaluate(() => document.documentElement.getAttribute('data-palette')), '| checked:', await page.getByRole('radio', { name: /Ocean/ }).getAttribute('aria-checked'));
+  await page.getByRole('radio', { name: 'Dark' }).click(); await sleep(400);
+  await sec.screenshot({ path: '/tmp/chatsphere-live/shots/app-dark.png' });
+  await page.setViewportSize({ width: 375, height: 740 }); await sleep(500);
+  await sec.scrollIntoViewIfNeeded();
+  await sec.screenshot({ path: '/tmp/chatsphere-live/shots/app-mobile.png' });
+  console.log('overflow:', await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth));
+  await b.close();
+})().catch((e) => { console.log('ERR', e.message.split('\n').slice(0,3).join(' | ')); process.exit(1); });

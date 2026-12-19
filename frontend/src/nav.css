@@ -1,0 +1,110 @@
+/* Primary navigation (components/NavRail.tsx), V3.15 redesign.
+   A calm surface-coloured sidebar: brand mark on top, rounded "pill" items, a tinted active state with an accent bar,
+   tools below a divider and the profile card at the bottom. Colours come from the template tokens. */
+.shell { --rail-w: 88px; grid-template-columns: var(--rail-w) 360px 1fr; }
+.rail { background: var(--surface); color: var(--muted); border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 0 12px; min-width: 0; position: relative; z-index: 5; }
+.rail-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; color: var(--text); }
+.rail-word { display: none; font-family: var(--display, inherit); font-weight: 800; font-size: 1.3rem; letter-spacing: .01em; }
+.rail-cap { display: none; }
+.rail-sep { width: 28px; height: 1px; margin: 8px 0; background: var(--line); }
+
+.rail-link { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 66px; min-height: 56px; padding: 7px 0; border: 0; border-radius: 16px; background: transparent; color: var(--muted); font: inherit; font-size: .68rem; font-weight: 600; line-height: 1.1; text-decoration: none; cursor: pointer; transition: background var(--t-fast, .15s), color var(--t-fast, .15s), transform var(--t-fast, .15s); }
+.rail-link:hover { background: var(--surface-2); color: var(--text); }
+.rail-link:active { transform: scale(.96); }
+.rail-link:focus-visible, .rail-collapse:focus-visible { outline: 3px solid var(--ring, var(--accent)); outline-offset: 2px; }
+.rail-ico { display: grid; place-items: center; position: relative; width: 36px; height: 28px; border-radius: 99px; transition: background var(--t-fast, .15s), color var(--t-fast, .15s); }
+.rail-link.active { color: var(--brand); background: color-mix(in oklab, var(--brand) 9%, transparent); }
+.rail-link.active .rail-ico { background: color-mix(in oklab, var(--brand) 16%, transparent); }
+.rail-link.active::before { content: ""; position: absolute; left: -11px; top: 50%; width: 4px; height: 26px; margin-top: -13px; border-radius: 0 4px 4px 0; background: var(--brand); }
+:root[data-theme="dark"] .rail-link.active { color: color-mix(in oklab, var(--brand) 55%, #fff); }
+:root[data-theme="dark"] .rail-link.active::before { background: color-mix(in oklab, var(--brand) 70%, #fff); }
+.rail-label { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rail-sub { display: none; font-weight: 400; color: var(--muted); font-size: .74rem; }
+.rail-link .badge { position: absolute; top: 2px; left: calc(50% + 4px); right: auto; box-shadow: 0 0 0 2px var(--surface); }
+/* the AI item gets a gradient icon so it stands out */
+.rail-link[aria-label="AI assistant"] .rail-ico svg { color: var(--accent); }
+.rail-link[aria-label="AI assistant"].active .rail-ico svg { color: inherit; }
+
+.rail-more { display: contents; }
+.rail-me { margin-top: auto; }
+.rail-me .rail-ico { background: transparent !important; width: auto; height: auto; }
+.rail-me .rail-ico .avatar, .rail-me .rail-ico img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px color-mix(in oklab, var(--brand) 35%, transparent); }
+.rail-more-btn, .rail-scrim { display: none; }
+.rail-collapse { display: none; width: 30px; height: 30px; margin-top: 8px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--muted); cursor: pointer; place-items: center; }
+.rail-collapse:hover { color: var(--text); background: var(--surface-2); }
+.rail-collapse svg { transition: transform .2s; }
+
+/* Wide desktop sidebar: names beside the icons, section captions, profile card */
+@media (min-width: 1180px) {
+  .rail-collapse { display: grid; }
+  .shell.nav-wide { --rail-w: 244px; }
+  .shell.nav-wide .rail { align-items: stretch; padding: 18px 14px 14px; gap: 3px; }
+  .shell.nav-wide .rail-brand { padding: 0 8px; }
+  .shell.nav-wide .rail-word { display: inline; }
+  .shell.nav-wide .rail-cap { display: block; margin: 6px 12px 2px; font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); opacity: .8; }
+  .shell.nav-wide .rail-sep { display: none; }
+  .shell.nav-wide .rail-cap-2 { margin-top: 14px; }
+  .shell.nav-wide .rail-link { flex-direction: row; justify-content: flex-start; gap: 12px; width: auto; min-height: 46px; padding: 6px 12px 6px 8px; font-size: .94rem; }
+  .shell.nav-wide .rail-ico { width: 34px; height: 34px; border-radius: 12px; }
+  .shell.nav-wide .rail-link.active::before { left: -14px; }
+  .shell.nav-wide .rail-link .badge { left: auto; right: 10px; top: 50%; margin-top: -10px; box-shadow: none; }
+  .shell.nav-wide .rail-me { padding: 8px 10px; min-height: 58px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface-2); color: var(--text); }
+  .shell.nav-wide .rail-me:hover { background: var(--surface-3); }
+  .shell.nav-wide .rail-me.active { border-color: color-mix(in oklab, var(--brand) 40%, var(--line)); }
+  .shell.nav-wide .rail-me::before { display: none; }
+  .shell.nav-wide .rail-me .rail-label { display: flex; flex-direction: column; gap: 1px; color: var(--text); }
+  .shell.nav-wide .rail-sub { display: block; overflow: hidden; text-overflow: ellipsis; }
+  .shell.nav-wide .rail-collapse { align-self: flex-end; margin-top: 10px; }
+  .shell:not(.nav-wide) .rail-collapse svg { transform: rotate(180deg); }
+}
+
+/* Tablet: slim icon rail */
+@media (max-width: 1000px) { .shell { --rail-w: 76px; grid-template-columns: var(--rail-w) 300px 1fr; } .rail-link { width: 60px; } .rail-link.active::before { left: -8px; } }
+
+/* Phone: floating bottom bar; the active tab shows a pill behind its icon; "More" opens a card sheet */
+@media (max-width: 760px) {
+  .shell { --rail-w: 1fr; grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  .rail { order: 2; flex-direction: row; align-items: stretch; justify-content: space-around; gap: 2px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); border-right: 0; border-top: 1px solid var(--line); overflow: visible; box-shadow: 0 -8px 24px oklch(0.2 0.03 var(--h) / .06); }
+  .rail-brand, .rail-collapse, .rail-cap, .rail-sep { display: none !important; }
+  .rail-link, .shell .rail-link { flex: 1 1 0; width: auto; min-width: 0; min-height: 56px; padding: 6px 2px; border-radius: 16px; font-size: .66rem; background: transparent; }
+  .rail-link.active { background: transparent; }
+  .rail-link.active::before { display: none; }
+  .rail-link .rail-ico { width: 52px; height: 30px; }
+  .rail-link.active .rail-ico { background: color-mix(in oklab, var(--brand) 18%, transparent); }
+  .rail-link .badge { left: calc(50% + 6px); top: 0; }
+  .rail-more-btn { display: flex; }
+  .rail-scrim { display: block; position: fixed; inset: 0; z-index: 40; border: 0; background: oklch(0.1 0.02 var(--h) / .45); animation: navfade .15s ease-out; }
+  .rail-more { display: none; position: fixed; z-index: 41; left: 10px; right: 10px; bottom: calc(76px + env(safe-area-inset-bottom)); grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 12px; border-radius: 24px; background: var(--surface); color: var(--text); border: 1px solid var(--line); box-shadow: var(--sh-3, 0 18px 50px oklch(0.1 0.04 var(--h) / .35)); animation: navpop .18s ease-out; }
+  .rail.more-open .rail-more { display: grid; }
+  .rail-more .rail-link { flex-direction: column; justify-content: center; gap: 5px; min-height: 68px; padding: 8px 6px; font-size: .82rem; background: var(--surface-2); color: var(--text); }
+  .rail-more .rail-link .rail-ico { width: 40px; height: 32px; }
+  .rail-more .rail-link:hover { background: var(--surface-3); }
+  .rail-more .rail-link.active { background: color-mix(in oklab, var(--brand) 14%, var(--surface)); color: var(--text); }
+  .rail-more .rail-me { grid-column: 1 / -1; margin-top: 0; flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 56px; padding: 8px 14px; font-size: .92rem; }
+  .rail-more .rail-me .rail-label { display: flex; flex-direction: column; }
+  .rail-more .rail-sub { display: block; }
+  .rail-more .rail-link .badge { left: auto; right: 12px; top: 50%; margin-top: -10px; }
+}
+@media (max-width: 400px) { .rail { padding-inline: 4px; gap: 0; } .rail-link { font-size: .62rem; } .rail-link .rail-ico { width: 46px; } }
+@media (max-width: 340px) { .rail-link { font-size: .58rem; } .rail-link .rail-ico { width: 40px; } }
+@media (max-height: 460px) and (orientation: landscape) and (max-width: 900px) { .rail-more { grid-template-columns: repeat(4, 1fr); } }
+@keyframes navfade { from { opacity: 0; } }
+@keyframes navpop { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .rail-scrim, .rail-more { animation: none; } .rail-link, .rail-ico, .rail-collapse svg { transition: none; } }
+
+/* template adjustments (these win over the older per-template rail backgrounds in templates.css) */
+:root[data-template="modern"] .rail { background: var(--surface); color: var(--muted); box-shadow: 0 10px 34px oklch(0.2 0.05 var(--h) / .12); }
+:root[data-template="modern"][data-theme="dark"] .rail { background: var(--surface); }
+
+:root[data-template="modern"] .rail-link.active::before { background: var(--accent); }
+
+/* dark rails: Professional and Bold */
+
+@media (max-width: 760px) {
+  :root[data-template="modern"] .rail { border-radius: 22px 22px 0 0; box-shadow: 0 -8px 28px oklch(0.2 0.05 var(--h) / .12); }
+  /* the More sheet is a light card in every template */
+  :root[data-template] .rail-more .rail-link { color: var(--text); background: var(--surface-2); }
+  :root[data-template] .rail-more .rail-link.active { background: color-mix(in oklab, var(--brand) 14%, var(--surface)); }
+  :root[data-template] .rail-more .rail-link .rail-ico { background: transparent; color: inherit; }
+  :root[data-template] .rail-more .rail-sub { color: var(--muted); }
+}

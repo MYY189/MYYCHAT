@@ -1,0 +1,22 @@
+{
+  "name": "MYYCHAT: Secure Chat, Calls and Meetings",
+  "short_name": "MYYCHAT",
+  "description": "Private end-to-end encrypted chat, video calls and meetings.",
+  "id": "/",
+  "start_url": "/chats",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f6fb",
+  "theme_color": "#0096f6",
+  "categories": ["communication", "social", "productivity"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Meetings", "url": "/meetings", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Notes", "url": "/notes", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
