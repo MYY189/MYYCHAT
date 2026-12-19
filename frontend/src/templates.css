@@ -1,0 +1,43 @@
+/* MYYCHAT design layer (the single Modern look). Colours come from the palette + light/dark. */
+
+
+/* ---------- Modern (default): floating, soft, rounded ---------- */
+:root[data-template="modern"] .shell { gap: 0; }
+:root[data-template="modern"] .rail { border-radius: 0 28px 28px 0; box-shadow: 0 10px 30px oklch(0.2 0.06 var(--h) / .25); background: linear-gradient(180deg, var(--brand), color-mix(in oklab, var(--brand) 70%, var(--stage))); z-index: 2; }
+:root[data-template="modern"][data-theme="dark"] .rail { background: var(--surface); }
+:root[data-template="modern"] .msg.mine .bubble { background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 22%, var(--bubble-mine)), var(--bubble-mine)); }
+:root[data-template="modern"] .row-item { margin: 2px 8px; width: calc(100% - 16px); border-radius: 14px; border-left: 0; }
+:root[data-template="modern"] .row-item.active { background: color-mix(in oklab, var(--brand) 14%, var(--surface)); }
+:root[data-template="modern"] .card { box-shadow: var(--shadow); border: 0; }
+
+/* ---------- Professional: crisp, compact, corporate ---------- */
+
+/* ---------- Classic: familiar messenger with wallpaper ---------- */
+
+/* ---------- Aurora: glass over gradient ---------- */
+
+/* ---------- Minimal: flat, airy, hairlines ---------- */
+
+/* ---------- Bold: high contrast, chunky ---------- */
+
+/* ---------- Responsive hardening (all templates) ---------- */
+.dialog { max-width: 100%; min-width: 0; }
+.dialog-head h2 { overflow-wrap: anywhere; min-width: 0; }
+.dialog-foot { flex-wrap: wrap; }
+.dialog-foot .btn { flex: 0 1 auto; }
+.dialog-body, .dialog-body > * { min-width: 0; }
+.dialog-body p, .dialog-body label, .dialog-body .hint { overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  :root[data-template="modern"] .rail { border-radius: 22px 22px 0 0; box-shadow: 0 -6px 24px oklch(0.2 0.06 var(--h) / .22); }
+}
+
+/* ---------- V3.14 polish: template-aware refinements ---------- */
+:root[data-template="modern"] .row-item { border-radius: var(--r-md); margin: 1px 8px; width: calc(100% - 16px); padding: 10px 10px; }
+:root[data-template="modern"] .row-item.active { background: color-mix(in oklab, var(--brand) 12%, var(--surface)); }
+:root[data-template="modern"] .card { box-shadow: var(--sh-2); }
+:root[data-template="modern"] .msg.mine .bubble { background: linear-gradient(160deg, color-mix(in oklab, var(--brand) 14%, var(--bubble-mine)), var(--bubble-mine)); border: 1px solid color-mix(in oklab, var(--brand) 14%, transparent); }
+:root[data-template="modern"] .rail { box-shadow: var(--sh-3); }
+:root[data-template="modern"] .skel-row { padding-inline: 18px; }
+/* flat templates: no tails / shadows on the dense layouts keep their own radii (grouping rules stay scoped to soft templates) */
+
